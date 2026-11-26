@@ -4,7 +4,7 @@ import "time"
 
 // LogRecord represents one parsed log line ready for aggregation.
 type LogRecord struct {
-	TS         time.Time `json:"ts,omitempty"`
+	TS         time.Time `json:"ts"`
 	Level      string    `json:"level,omitempty"`
 	RequestID  string    `json:"request_id,omitempty"`
 	Method     string    `json:"method,omitempty"`
@@ -19,13 +19,13 @@ type LogRecord struct {
 
 // TimeWindow describes the inclusive-exclusive period a metric bucket covers.
 type TimeWindow struct {
-	Start time.Time `json:"start,omitempty"`
-	End   time.Time `json:"end,omitempty"`
+	Start time.Time `json:"start"`
+	End   time.Time `json:"end"`
 }
 
 // RequestVolumePoint represents the total number of requests seen in one time bucket.
 type RequestVolumePoint struct {
-	Window       TimeWindow `json:"window,omitempty"`
+	Window       TimeWindow `json:"window"`
 	RequestCount int        `json:"request_count,omitempty"`
 }
 
@@ -38,8 +38,8 @@ type LevelCounts struct {
 
 // LevelVolumePoint represents log level counts for one time bucket.
 type LevelVolumePoint struct {
-	Window TimeWindow  `json:"window,omitempty"`
-	Counts LevelCounts `json:"counts,omitempty"`
+	Window TimeWindow  `json:"window"`
+	Counts LevelCounts `json:"counts"`
 }
 
 // StatusClassCounts contains totals for each HTTP status class.
@@ -53,8 +53,8 @@ type StatusClassCounts struct {
 
 // StatusClassVolumePoint represents status-class totals for one time bucket.
 type StatusClassVolumePoint struct {
-	Window TimeWindow        `json:"window,omitempty"`
-	Counts StatusClassCounts `json:"counts,omitempty"`
+	Window TimeWindow        `json:"window"`
+	Counts StatusClassCounts `json:"counts"`
 }
 
 // StatusCodeCount represents the number of times a specific HTTP status appears.
@@ -66,7 +66,7 @@ type StatusCodeCount struct {
 // StatusCodeVolumePoint represents exact status-code totals for one time bucket.
 // Example output could include counts for 200, 201, 400, 404, 429, 500, and 503.
 type StatusCodeVolumePoint struct {
-	Window TimeWindow        `json:"window,omitempty"`
+	Window TimeWindow        `json:"window"`
 	Counts []StatusCodeCount `json:"counts,omitempty"`
 }
 
@@ -86,16 +86,16 @@ type LatencySummary struct {
 type PathMetrics struct {
 	Path         string            `json:"path,omitempty"`
 	RequestCount int               `json:"request_count,omitempty"`
-	LevelCounts  LevelCounts       `json:"level_counts,omitempty"`
-	StatusCounts StatusClassCounts `json:"status_counts,omitempty"`
-	Latency      LatencySummary    `json:"latency,omitempty"`
+	LevelCounts  LevelCounts       `json:"level_counts"`
+	StatusCounts StatusClassCounts `json:"status_counts"`
+	Latency      LatencySummary    `json:"latency"`
 }
 
 // PathWindowMetrics represents per-path metrics within a single time bucket.
 // This is useful for answering questions like:
 // "What happened on /api/products between 09:00 and 09:05?"
 type PathWindowMetrics struct {
-	Window TimeWindow    `json:"window,omitempty"`
+	Window TimeWindow    `json:"window"`
 	Paths  []PathMetrics `json:"paths,omitempty"`
 }
 
@@ -103,14 +103,14 @@ type PathWindowMetrics struct {
 // Windowed metric functions can reuse this type and then decide for themselves
 // how to aggregate the records inside each bucket.
 type WindowBucket struct {
-	Window  TimeWindow  `json:"window,omitempty"`
+	Window  TimeWindow  `json:"window"`
 	Records []LogRecord `json:"records,omitempty"`
 }
 
 // PathLatencyMetrics represents latency-only summaries for a specific path.
 type PathLatencyMetrics struct {
 	Path    string         `json:"path,omitempty"`
-	Latency LatencySummary `json:"latency,omitempty"`
+	Latency LatencySummary `json:"latency"`
 }
 
 // BucketSize defines the aggregation interval, for example:
